@@ -44,29 +44,9 @@ I co-own a Terraform repository and Git-based delivery workflows, helping teams 
 
 In my independent engineering projects, I have developed and documented a delivery approach focused on runner isolation, cost control, reproducible artifacts and controlled release promotion. The following is a sanitized architectural overview; no private source code, infrastructure identifiers or deployment credentials are included.
 
-```mermaid
-flowchart TD
-    A[GitHub pull request] --> B[Isolated Ubuntu CI runner]
-    B --> C[Secret scanning and automated tests]
-    C --> D[Review and merge]
-    D --> E[Build release candidate once]
-    E --> F[Integration verification]
-    F --> G[Publish image to container registry]
-    G --> H[Manual production promotion by digest]
-    H --> I[Production verification]
-    I --> J[Rollback if required]
+![Animated end-to-end CI/CD workflow: GitHub pull request, isolated Ubuntu runner, secret scanning and tests, review and merge, build the candidate once, integration verification, registry publishing, manual promotion by digest, production verification, and conditional rollback.](https://raw.githubusercontent.com/AXSLV24-JP/cicd-platform-engineering/f11abca2ad671b11f6fb0193cdc297e87edffd79/assets/cicd-workflow.gif)
 
-    classDef source fill:#dbeafe,stroke:#2563eb,color:#172554,stroke-width:2px;
-    classDef test fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px;
-    classDef artifact fill:#ede9fe,stroke:#7c3aed,color:#3b0764,stroke-width:2px;
-    classDef approval fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px;
-    classDef rollback fill:#ffe4e6,stroke:#e11d48,color:#881337,stroke-width:2px;
-    class A,B source;
-    class C,F,I test;
-    class E,G artifact;
-    class D,H approval;
-    class J rollback;
-```
+[View the still workflow diagram without animation](https://raw.githubusercontent.com/AXSLV24-JP/cicd-platform-engineering/f11abca2ad671b11f6fb0193cdc297e87edffd79/assets/cicd-workflow.png)
 
 - Use disposable virtual machines for CI jobs on a self-hosted Ubuntu machine.
 - Validate changes with automated tests, security checks and infrastructure synthesis before candidate release.
