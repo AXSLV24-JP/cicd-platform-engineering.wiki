@@ -189,30 +189,8 @@ Website planning and design; JavaScript and Macromedia Flash animation technolog
 
 This conceptual diagram expands the case study above. It illustrates separate publishing and deployment permissions without exposing infrastructure identifiers or private configuration.
 
-```mermaid
-flowchart LR
-    subgraph Candidate[Candidate publishing]
-        A[Build and test once] --> B[Short-lived publishing identity]
-        B --> C[Container registry]
-    end
-    subgraph Release[Controlled production release]
-        D[Manual promotion approval] --> E[Short-lived deployment identity]
-        E --> F[Deploy verified image by digest]
-        F --> G[Production verification]
-        G --> H[Restore previous digest if required]
-    end
-    C -->|Immutable image digest| F
+![Animated CI/CD release flow: build and verify, publish an immutable image, approve promotion, deploy by the same digest, verify production, and restore a previous digest only if verification fails. Publishing and deployment use separate short-lived identities.](https://raw.githubusercontent.com/AXSLV24-JP/cicd-platform-engineering/d7a979b397b6f602be46bd0396b65ec5e5e1de31/assets/cicd-release-architecture.gif)
 
-    classDef test fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px;
-    classDef identity fill:#dbeafe,stroke:#2563eb,color:#172554,stroke-width:2px;
-    classDef artifact fill:#ede9fe,stroke:#7c3aed,color:#3b0764,stroke-width:2px;
-    classDef approval fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px;
-    classDef rollback fill:#ffe4e6,stroke:#e11d48,color:#881337,stroke-width:2px;
-    class A,G test;
-    class B,E identity;
-    class C,F artifact;
-    class D approval;
-    class H rollback;
-    style Candidate fill:#f5f3ff,stroke:#7c3aed,color:#3b0764
-    style Release fill:#eff6ff,stroke:#2563eb,color:#172554
-```
+[View the still diagram without animation](https://raw.githubusercontent.com/AXSLV24-JP/cicd-platform-engineering/d7a979b397b6f602be46bd0396b65ec5e5e1de31/assets/cicd-release-architecture.png)
+
+The moving package represents the release artifact. Promotion uses the same immutable image digest; publishing and production deployment have separate short-lived identities. A successful production verification completes the release. The dashed recovery path applies only when verification fails and restores a previous digest.
