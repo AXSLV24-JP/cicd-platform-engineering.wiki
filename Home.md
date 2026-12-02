@@ -55,6 +55,17 @@ flowchart TD
     G --> H[Manual production promotion by digest]
     H --> I[Production verification]
     I --> J[Rollback if required]
+
+    classDef source fill:#dbeafe,stroke:#2563eb,color:#172554,stroke-width:2px;
+    classDef test fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px;
+    classDef artifact fill:#ede9fe,stroke:#7c3aed,color:#3b0764,stroke-width:2px;
+    classDef approval fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px;
+    classDef rollback fill:#ffe4e6,stroke:#e11d48,color:#881337,stroke-width:2px;
+    class A,B source;
+    class C,F,I test;
+    class E,G artifact;
+    class D,H approval;
+    class J rollback;
 ```
 
 - Use disposable virtual machines for CI jobs on a self-hosted Ubuntu machine.
@@ -191,4 +202,17 @@ flowchart LR
         G --> H[Restore previous digest if required]
     end
     C -->|Immutable image digest| F
+
+    classDef test fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px;
+    classDef identity fill:#dbeafe,stroke:#2563eb,color:#172554,stroke-width:2px;
+    classDef artifact fill:#ede9fe,stroke:#7c3aed,color:#3b0764,stroke-width:2px;
+    classDef approval fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px;
+    classDef rollback fill:#ffe4e6,stroke:#e11d48,color:#881337,stroke-width:2px;
+    class A,G test;
+    class B,E identity;
+    class C,F artifact;
+    class D approval;
+    class H rollback;
+    style Candidate fill:#f5f3ff,stroke:#7c3aed,color:#3b0764
+    style Release fill:#eff6ff,stroke:#2563eb,color:#172554
 ```
